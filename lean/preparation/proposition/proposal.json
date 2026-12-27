@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$n>3$",
+      "id": "lower",
+      "lean_fragment": "∀ n : Nat, 3 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(n)= 1!+2!+…n!$",
+      "id": "sum",
+      "lean_fragment": "| 0 => 0\n  | n + 1 => marcFactorialSum n + Nat.factorial (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p$ is the largest prime divisor of $A(n)$",
+      "id": "divisor",
+      "lean_fragment": "∀ p : Nat, p.Prime → p ∣ marcFactorialSum n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "largest prime divisor",
+      "id": "largest",
+      "lean_fragment": "∀ q : Nat, q.Prime → q ∣ marcFactorialSum n → q ≤ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p$-adic valuation of $A(n)$ is 1",
+      "id": "exponent",
+      "lean_fragment": "¬ (p ^ 2 ∣ marcFactorialSum n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-73ddb72254b396c8117399f53b285dde61ddd896",
+  "reading": {
+    "en": {
+      "contribution": "Eighteen is not a perfect power, yet its largest prime factor, three, occurs twice. Marc asks whether the largest prime factor of each factorial sum from the fourth onward occurs exactly once.",
+      "credit": "Marc posed the conjecture. Michael Hardy edited the notation. Gerry Myerson identified OEIS A007489 and Daniel Weber discussed a heuristic. The nonpower result in the third volume of Low-Hanging Fruit, recorded by 林拾, is credited there to an AI agent. In Open Math Agents, MBimrose proved a congruence lemma. For indices at least twice the largest prime divisor, walterreade specified the range of primes up to three hundred and longvvy proved that case.",
+      "motivation": "The first three factorials sum to nine, where the largest prime factor occurs twice. Adding the fourth factorial gives thirty-three, where it occurs once. Does this pattern persist?",
+      "statement": "For an integer $n>3$, let $A(n)=\\sum_{k=1}^n k!$ and let $p$ be its largest prime divisor. Is $v_p(A(n))=1$ for every such $n$?",
+      "title": "Does the largest prime divisor of the sum of the first n factorials occur just once?"
+    },
+    "zh": {
+      "contribution": "十八并非完全幂，但它的最大素因子三出现了两次。Marc 问，从第四项起，每个阶乘和的最大素因子是否都恰好出现一次？",
+      "credit": "Marc 提出猜想，Michael Hardy 修改了记号。Gerry Myerson 指出数列 OEIS A007489，Daniel Weber 给出启发式评论。林拾登记的《低垂的果实》第三辑另载非完全幂的结果，书中说明该证明由智能体完成。在 Open Math Agents 中，MBimrose 证明了一个同余引理。在下标至少为最大素因子两倍时，walterreade 列出其中最大素因子不超过三百的情形，longvvy 证明了该情形。",
+      "motivation": "前三个阶乘的和是九，最大素因子出现两次。再加上第四个阶乘得到三十三，最大素因子只出现一次。此后会一直这样吗？",
+      "statement": "对整数 $n>3$，令 $A(n)=\\sum_{k=1}^n k!$，并记 $p$ 为 $A(n)$ 的最大素因子。是否对每个这样的 $n$ 都有 $v_p(A(n))=1$？",
+      "title": "前 n 个正整数的阶乘和中最大素因子是否只出现一次？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-121524-A06B-MarcFactorialSumLargestPrime",
+  "review_scope": {
+    "boundary_cases": "The index three is excluded. There the sum is nine and its largest prime divisor is repeated. The first allowed input is four. No upper bound on the input is imposed.",
+    "correspondence": {
+      "conclusion": "The square of the largest prime divisor does not divide the sum, which gives multiplicity exactly one.",
+      "correspondence": "The recursion adds exactly the factorials from one through the input. The universal comparison singles out the largest prime divisor. Since this prime divides the positive sum, exponent one is equivalent to nondivisibility by its square.",
+      "definitions": "The index is a natural number strictly greater than three. The divisors range over natural primes.",
+      "hypotheses": "The prime divides the sum, and every prime divisor of the sum is less than or equal to that prime.",
+      "reviewer": "site-review-zKjZf5Hl70hkbNg32D-p65koGbWgnldqoj70wkqaA6E",
+      "scope": "The index three is excluded. There the sum is nine and its largest prime divisor is repeated. The first allowed input is four. No upper bound on the input is imposed.",
+      "source_statement": "For an integer $n>3$, let $A(n)=\\sum_{k=1}^n k!$ and let $p$ be its largest prime divisor. Is $v_p(A(n))=1$ for every such $n$?"
+    },
+    "dependencies": "Natural number arithmetic, factorials, primes and divisibility.",
+    "domains": "The index is a natural number strictly greater than three. The divisors range over natural primes.",
+    "nonvacuity": "Every permitted sum is at least thirty-three and has a largest prime divisor. At the first input this divisor is eleven, which divides thirty-three exactly once.",
+    "preparer": "site-publication-73ddb72254b396c8117399f53b285dde61ddd896",
+    "reviewer": "site-review-zKjZf5Hl70hkbNg32D-p65koGbWgnldqoj70wkqaA6E",
+    "source_sha256": "85ba86790ab74ffcbd7fd2bfa5e5d080ebf0bdb56db709c226b7e8b4bd185f04",
+    "target_digest": "7f081b450b867b182bc6426624ab204702b285a7f2721f93103251e0baba4675"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marc"
+    ],
+    "locator": "MathOverflow question 476702, first revision, first paragraph and first sentence of the second paragraph, multiplicity of the largest prime divisor.",
+    "path": "README.md",
+    "prior_credit": "Marc posed the conjecture. Michael Hardy edited the notation. Gerry Myerson identified OEIS A007489 and Daniel Weber discussed a heuristic. The nonpower result in the third volume of Low-Hanging Fruit, recorded by 林拾, is credited there to an AI agent. In Open Math Agents, MBimrose proved a congruence lemma. For indices at least twice the largest prime divisor, walterreade specified the range of primes up to three hundred and longvvy proved that case.",
+    "revision": "73ddb72254b396c8117399f53b285dde61ddd896",
+    "sha256": "85ba86790ab74ffcbd7fd2bfa5e5d080ebf0bdb56db709c226b7e8b4bd185f04"
+  },
+  "source_digest": "85ba86790ab74ffcbd7fd2bfa5e5d080ebf0bdb56db709c226b7e8b4bd185f04",
+  "sources": {
+    "README.md": {
+      "sha256": "85ba86790ab74ffcbd7fd2bfa5e5d080ebf0bdb56db709c226b7e8b4bd185f04"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Nat.Prime.Basic\n\ndef marcFactorialSum : Nat → Nat\n  | 0 => 0\n  | n + 1 => marcFactorialSum n + Nat.factorial (n + 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 3 < n →\n    ∀ p : Nat, p.Prime → p ∣ marcFactorialSum n →\n      (∀ q : Nat, q.Prime → q ∣ marcFactorialSum n → q ≤ p) →\n      ¬ (p ^ 2 ∣ marcFactorialSum n)\n",
+    "state": "preparing",
+    "target_digest": "7f081b450b867b182bc6426624ab204702b285a7f2721f93103251e0baba4675"
+  },
+  "target_id": "proposition"
+}

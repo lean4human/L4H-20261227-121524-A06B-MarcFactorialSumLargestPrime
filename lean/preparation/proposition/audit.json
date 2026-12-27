@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sum at three is nine, whose largest prime has exponent two. The first permitted index is four, where the sum is thirty-three.",
+      "clause": "lower",
+      "conclusion": "For each permitted index the remaining target is the multiplicity claim about its own largest prime divisor.",
+      "definitions": "The index is the largest summation index, so increasing it by one adds the factorial at that new index.",
+      "dependencies": "The clause uses natural number ordering only, with no independent number theoretic hypothesis.",
+      "hypotheses": "The strict bound of three is a premise under the universal quantifier and before the prime variable is introduced.",
+      "nonvacuity": "The index four satisfies the bound, and the formula imposes no upper restriction on the index.",
+      "quantifiers": "The index is universally quantified over natural numbers. Restricting it to indices strictly greater than three represents exactly the integers in the source.",
+      "scope_and_credit": "The strict index bound is Marc's explicit first paragraph assumption. The later notation edit retains this bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero case returns zero. At the first permitted index four the value is thirty-three. Adding zero factorial would give thirty-four.",
+      "clause": "sum",
+      "conclusion": "The recursion computes the inclusive sum of factorials in the original question, with zero factorial omitted.",
+      "definitions": "The zero case is the empty sum. The successor branch adds the factorial at the successor index, so it includes both endpoints of the positive indexing range.",
+      "dependencies": "Induction on the index establishes the finite sum reading. Separating the term at index zero establishes the connection with the left factorial.",
+      "hypotheses": "The recurrence has no additional assumptions on the sum. Its use in the conjecture is governed by the strict index bound.",
+      "nonvacuity": "At every permitted index the positive factorial contributions give a sum of at least thirty-three.",
+      "quantifiers": "The factorial sum is defined for every natural index, and the proposition uses its values only at indices above three.",
+      "scope_and_credit": "Marc defines the sum in the first paragraph. The pinned OEIS entry identifies the same sequence and separately credits the relation to the left factorial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index four both three and eleven satisfy the prime divisor premises, while the number one fails primality and the number five fails divisibility.",
+      "clause": "divisor",
+      "conclusion": "The subsequent comparison and square test concern that same candidate and that same factorial sum.",
+      "definitions": "The candidate is prime in the usual natural number sense and divides the corresponding positive factorial sum.",
+      "dependencies": "The target uses natural number primality and divisibility directly. Existence of some prime divisor follows from positivity and being greater than one.",
+      "hypotheses": "Primality and divisibility are explicit premises. Their conjunction describes exactly the prime divisors from which the largest is chosen.",
+      "nonvacuity": "The sum exceeds one, so it has a prime divisor. At index four the divisibility premise is witnessed by eleven.",
+      "quantifiers": "For each permitted index the target universally quantifies natural numbers as candidate primes, with the primality and divisibility premises controlling eligibility.",
+      "scope_and_credit": "Marc asks about prime divisors of the factorial sum, with no restriction to primes at most the summation index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index four eleven meets the condition because the only prime divisors are three and eleven. Three fails the condition when tested against eleven.",
+      "clause": "largest",
+      "conclusion": "Any candidate satisfying this premise is the unique greatest prime divisor, since two such candidates would each bound the other.",
+      "definitions": "Being greatest is expressed by every prime divisor being less than or equal to the fixed candidate prime divisor.",
+      "dependencies": "Existence and uniqueness use the finite bound on positive divisors and antisymmetry of the natural number order.",
+      "hypotheses": "The comparison is required together with the candidate's primality and divisibility. This ensures the candidate belongs to the ordered set it bounds.",
+      "nonvacuity": "Every prime divisor of the positive sum is bounded by the sum. The nonempty finite set therefore has a greatest member.",
+      "quantifiers": "The comparison quantifies over every natural number that is prime and divides the same factorial sum, including the candidate itself.",
+      "scope_and_credit": "The comparison is the literal greatest-prime requirement of Marc's first revision. It does not select an arbitrary prime factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index four eleven divides thirty-three and its square does not. At the excluded index three, three squared does divide the sum nine.",
+      "clause": "exponent",
+      "conclusion": "Excluding divisibility by the square gives exponent below two. The lower bound from prime divisibility then forces the exponent to equal one.",
+      "definitions": "The valuation is the exponent of the prime in the factorization of the nonzero sum. Divisibility by the prime establishes exponent at least one.",
+      "dependencies": "The Mathlib prime power divisibility equivalence at exponents one and two connects the submitted proposition to the valuation statement.",
+      "hypotheses": "The prime is already known to divide the sum. Nonzeroness follows because the index is greater than three and contains positive terms.",
+      "nonvacuity": "The premises have a witness at index four, where the greatest prime is eleven. A repeated greatest prime divisor would genuinely falsify the target.",
+      "quantifiers": "At every permitted index, the conclusion applies to every prime candidate fulfilling the divisibility and greatest-member premises.",
+      "scope_and_credit": "This is the full exponent assertion of Marc's original conjecture. A separate perfect-power exclusion or proof for bounded primes resolves only related claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce09a64e70ffeaa847078610719c2413e7667ff6813bb164b8ba311682c2c815",
+  "repository": "lean4human/L4H-20261227-121524-A06B-MarcFactorialSumLargestPrime",
+  "reviewer_operation": "site-review-zKjZf5Hl70hkbNg32D-p65koGbWgnldqoj70wkqaA6E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The only conjecture in the fixed first revision concerns all integral indices above three and the exponent of the greatest prime divisor of the positive factorial sum. The target fixes the same sum and strict boundary, quantifies over precisely those prime divisors satisfying maximality, and tests the exponent through square nondivisibility under the divisibility hypothesis.",
+  "source_digest": "85ba86790ab74ffcbd7fd2bfa5e5d080ebf0bdb56db709c226b7e8b4bd185f04",
+  "target_id": "proposition"
+}
