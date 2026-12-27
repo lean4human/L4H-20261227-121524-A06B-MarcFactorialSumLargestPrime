@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-121524-A06B-MarcFactorialSumLargestPrime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7f081b450b867b182bc6426624ab204702b285a7f2721f93103251e0baba4675",
+      "source": {
+        "revision": "73ddb72254b396c8117399f53b285dde61ddd896",
+        "path": "README.md",
+        "sha256": "85ba86790ab74ffcbd7fd2bfa5e5d080ebf0bdb56db709c226b7e8b4bd185f04",
+        "authors": [
+          "Marc"
+        ],
+        "locator": "MathOverflow question 476702, first revision, first paragraph and first sentence of the second paragraph, multiplicity of the largest prime divisor.",
+        "prior_credit": "Marc posed the conjecture. Michael Hardy edited the notation. Gerry Myerson identified OEIS A007489 and Daniel Weber discussed a heuristic. The nonpower result in the third volume of Low-Hanging Fruit, recorded by 林拾, is credited there to an AI agent. In Open Math Agents, MBimrose proved a congruence lemma. For indices at least twice the largest prime divisor, walterreade specified the range of primes up to three hundred and longvvy proved that case."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an integer $n>3$, let $A(n)=\\sum_{k=1}^n k!$ and let $p$ be its largest prime divisor. Is $v_p(A(n))=1$ for every such $n$?",
+          "title": "Does the largest prime divisor of the sum of the first n factorials occur just once?",
+          "value": "Eighteen is not a perfect power, yet its largest prime factor, three, occurs twice. Marc asks whether the largest prime factor of each factorial sum from the fourth onward occurs exactly once."
+        },
+        "zh": {
+          "statement": "对整数 $n>3$，令 $A(n)=\\sum_{k=1}^n k!$，并记 $p$ 为 $A(n)$ 的最大素因子。是否对每个这样的 $n$ 都有 $v_p(A(n))=1$？",
+          "title": "前 n 个正整数的阶乘和中最大素因子是否只出现一次？",
+          "value": "十八并非完全幂，但它的最大素因子三出现了两次。Marc 问，从第四项起，每个阶乘和的最大素因子是否都恰好出现一次？"
+        }
+      }
+    }
+  }
 }
