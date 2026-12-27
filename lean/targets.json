@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7f081b450b867b182bc6426624ab204702b285a7f2721f93103251e0baba4675",
-      "source": {
-        "revision": "73ddb72254b396c8117399f53b285dde61ddd896",
-        "path": "README.md",
-        "sha256": "85ba86790ab74ffcbd7fd2bfa5e5d080ebf0bdb56db709c226b7e8b4bd185f04",
-        "authors": [
-          "Marc"
-        ],
-        "locator": "MathOverflow question 476702, first revision, first paragraph and first sentence of the second paragraph, multiplicity of the largest prime divisor.",
-        "prior_credit": "Marc posed the conjecture. Michael Hardy edited the notation. Gerry Myerson identified OEIS A007489 and Daniel Weber discussed a heuristic. The nonpower result in the third volume of Low-Hanging Fruit, recorded by 林拾, is credited there to an AI agent. In Open Math Agents, MBimrose proved a congruence lemma. For indices at least twice the largest prime divisor, walterreade specified the range of primes up to three hundred and longvvy proved that case."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $n>3$, let $A(n)=\\sum_{k=1}^n k!$ and let $p$ be its largest prime divisor. Is $v_p(A(n))=1$ for every such $n$?",
@@ -35,7 +23,43 @@
           "title": "前 n 个正整数的阶乘和中最大素因子是否只出现一次？",
           "value": "十八并非完全幂，但它的最大素因子三出现了两次。Marc 问，从第四项起，每个阶乘和的最大素因子是否都恰好出现一次？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The index three is excluded. There the sum is nine and its largest prime divisor is repeated. The first allowed input is four. No upper bound on the input is imposed.",
+        "correspondence": {
+          "conclusion": "The square of the largest prime divisor does not divide the sum, which gives multiplicity exactly one.",
+          "correspondence": "The recursion adds exactly the factorials from one through the input. The universal comparison singles out the largest prime divisor. Since this prime divides the positive sum, exponent one is equivalent to nondivisibility by its square.",
+          "definitions": "The index is a natural number strictly greater than three. The divisors range over natural primes.",
+          "hypotheses": "The prime divides the sum, and every prime divisor of the sum is less than or equal to that prime.",
+          "reviewer": "site-review-zKjZf5Hl70hkbNg32D-p65koGbWgnldqoj70wkqaA6E",
+          "scope": "The index three is excluded. There the sum is nine and its largest prime divisor is repeated. The first allowed input is four. No upper bound on the input is imposed.",
+          "source_statement": "For an integer $n>3$, let $A(n)=\\sum_{k=1}^n k!$ and let $p$ be its largest prime divisor. Is $v_p(A(n))=1$ for every such $n$?"
+        },
+        "dependencies": "Natural number arithmetic, factorials, primes and divisibility.",
+        "domains": "The index is a natural number strictly greater than three. The divisors range over natural primes.",
+        "evidence": {
+          "audit_sha256": "2f457d86aa8d22cd161db1cbf206e0a817c25e18972ba23e47a60d99598ec89f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce09a64e70ffeaa847078610719c2413e7667ff6813bb164b8ba311682c2c815"
+        },
+        "nonvacuity": "Every permitted sum is at least thirty-three and has a largest prime divisor. At the first input this divisor is eleven, which divides thirty-three exactly once.",
+        "preparer": "site-publication-73ddb72254b396c8117399f53b285dde61ddd896",
+        "reviewer": "site-review-zKjZf5Hl70hkbNg32D-p65koGbWgnldqoj70wkqaA6E",
+        "source_sha256": "85ba86790ab74ffcbd7fd2bfa5e5d080ebf0bdb56db709c226b7e8b4bd185f04",
+        "target_digest": "7f081b450b867b182bc6426624ab204702b285a7f2721f93103251e0baba4675"
+      },
+      "source": {
+        "authors": [
+          "Marc"
+        ],
+        "locator": "MathOverflow question 476702, first revision, first paragraph and first sentence of the second paragraph, multiplicity of the largest prime divisor.",
+        "path": "README.md",
+        "prior_credit": "Marc posed the conjecture. Michael Hardy edited the notation. Gerry Myerson identified OEIS A007489 and Daniel Weber discussed a heuristic. The nonpower result in the third volume of Low-Hanging Fruit, recorded by 林拾, is credited there to an AI agent. In Open Math Agents, MBimrose proved a congruence lemma. For indices at least twice the largest prime divisor, walterreade specified the range of primes up to three hundred and longvvy proved that case.",
+        "revision": "73ddb72254b396c8117399f53b285dde61ddd896",
+        "sha256": "85ba86790ab74ffcbd7fd2bfa5e5d080ebf0bdb56db709c226b7e8b4bd185f04"
+      },
+      "state": "ready",
+      "target_digest": "7f081b450b867b182bc6426624ab204702b285a7f2721f93103251e0baba4675"
     }
   }
 }
